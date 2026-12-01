@@ -10,44 +10,80 @@ export const metadata = {
   },
 };
 
+type PricingTier = {
+  label: string;
+  price: string;
+  subtext?: string;
+};
+
+type PricingCard = {
+  title: string;
+  subtitle: string;
+  image: string;
+  specialPrice?: {
+    label: string;
+    amount: string;
+  };
+  tiers?: PricingTier[];
+  footnotes?: string[];
+  inquiryHeading?: string;
+  descriptions?: string[];
+};
+
 export default function PricingPage() {
-  const pricingCards = [
+  const pricingCards: PricingCard[] = [
     {
-      title: '심리검사',
-      image: '/images/file_1570191323.png',
-      badge: '[별도 문의]',
-      lines: [
-        '심리검사는 종류에 따라',
-        '비용과 시간이 상이합니다.',
-      ],
-      duration: null,
-    },
-    {
-      title: '개인 상담 · 코칭',
+      title: '개인상담 · 코칭',
+      subtitle: '1인 기준 · 회기당 50분',
       image: '/images/file_1031373744.png',
-      badge: null,
-      price: '1회: 10만원',
-      discount: '5회 정기: 20%할인 및 심리검사 제공',
-      extra: '학생 추가할인',
-      duration: '회기당 50분 진행됩니다.',
+      specialPrice: {
+        label: '첫 방문 특별가',
+        amount: '7만원',
+      },
+      tiers: [
+        { label: '1회 상담', price: '10만원' },
+        { label: '5회 정기', price: '40만원', subtext: '회당 8만원' },
+        { label: '10회 정기', price: '70만원', subtext: '회당 7만원' },
+      ],
+      footnotes: ['정기 상담 등록 시 심리검사 제공'],
     },
     {
-      title: '부부 · 가족 및 관계',
+      title: '부부 · 가족 · 관계상담',
+      subtitle: '2인 기준 · 회기당 100분',
       image: '/images/file_489556245.png',
-      badge: '[2인 기준]',
-      price: '1회: 18만원',
-      discount: '5회 정기: 20%할인 및 심리검사 제공',
-      extra: null,
-      duration: '회기당 90분 진행됩니다.',
+      specialPrice: {
+        label: '첫 방문 특별가',
+        amount: '14만원',
+      },
+      tiers: [
+        { label: '1회 상담', price: '18만원' },
+        { label: '5회 정기', price: '80만원', subtext: '회당 16만원' },
+        { label: '10회 정기', price: '140만원', subtext: '회당 14만원' },
+      ],
+      footnotes: [
+        '정기 상담 등록 시 심리검사 제공',
+        '3인 이상 별도 문의',
+      ],
     },
     {
-      title: '비즈니스 컨설팅',
+      title: '심리검사 · 해석상담',
+      subtitle: '개인별 맞춤 심리평가',
+      image: '/images/file_1570191323.png',
+      inquiryHeading: '비용 별도 문의',
+      descriptions: [
+        '성격 · 기질 · 정서 · 대인관계 등',
+        '검사 종류에 따라 비용 및 소요시간이 상이합니다.',
+      ],
+    },
+    {
+      title: '비즈니스 코칭 · 컨설팅',
+      subtitle: 'CEO 및 경영진 · 회기당 120분',
       image: '/images/file_2111999606.png',
-      badge: '[경영진]',
-      price: '비용 별도 문의',
-      discount: null,
-      extra: null,
-      duration: '회기당 120분 진행됩니다.',
+      inquiryHeading: '비용 별도 문의',
+      descriptions: [
+        '리더십 · 조직관리 · 경영 의사결정',
+        '상담 목적과 요구에 따른 맞춤형 진행',
+      ],
     },
   ];
 
@@ -108,16 +144,16 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* 4. Four Pricing Cards */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {pricingCards.map((card, idx) => (
+      {/* 4. Pricing Cards (2x2 Grid) */}
+      <section className="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {pricingCards.map((card) => (
             <div
-              key={idx}
+              key={card.title}
               className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow"
             >
               {/* Image */}
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden shadow-sm border border-gray-200 mb-6 flex-shrink-0">
+              <div className="w-24 h-24 rounded-full overflow-hidden shadow-sm border border-gray-200 mb-5 flex-shrink-0">
                 <img
                   src={card.image}
                   alt={card.title}
@@ -125,48 +161,71 @@ export default function PricingPage() {
                 />
               </div>
 
-              {/* Title */}
-              <h3 className="text-xl sm:text-2xl font-bold text-[#222222] mb-3">
+              {/* Title & Subtitle */}
+              <h3 className="text-xl sm:text-2xl font-bold text-[#222222]">
                 {card.title}
               </h3>
+              <p className="text-sm sm:text-[15px] text-gray-500 mt-1.5">
+                {card.subtitle}
+              </p>
 
-              {/* Badge */}
-              {card.badge && (
-                <span className="text-sm font-semibold text-brand-orange mb-3 block">
-                  {card.badge}
-                </span>
-              )}
+              {/* Card Content */}
+              <div className="w-full border-t border-gray-100 mt-5 pt-6 flex-1 flex flex-col">
+                {card.specialPrice && card.tiers ? (
+                  <>
+                    <div className="mb-7">
+                      <p className="text-sm font-medium text-brand-orange">
+                        {card.specialPrice.label}
+                      </p>
+                      <p className="text-3xl font-bold text-brand-orange tracking-tight mt-1.5">
+                        {card.specialPrice.amount}
+                      </p>
+                    </div>
 
-              {/* Body */}
-              <div className="flex-1 flex flex-col justify-center space-y-2 text-sm sm:text-[15px] text-[#444444] my-4 leading-relaxed">
-                {card.lines && (
-                  card.lines.map((line, lidx) => (
-                    <p key={lidx}>{line}</p>
-                  ))
-                )}
-                {card.price && (
-                  <p className="text-lg font-bold text-gray-900">
-                    {card.price}
-                  </p>
-                )}
-                {card.discount && (
-                  <p className="font-semibold text-brand-orange">
-                    {card.discount}
-                  </p>
-                )}
-                {card.extra && (
-                  <p className="text-gray-500 font-medium">
-                    {card.extra}
-                  </p>
+                    <div className="w-full space-y-4 text-left flex-1 mb-6">
+                      {card.tiers.map((tier) => (
+                        <div
+                          key={tier.label}
+                          className="flex items-start justify-between gap-4"
+                        >
+                          <span className="text-[15px] text-[#333333] font-medium">
+                            {tier.label}
+                          </span>
+                          <div className="text-right">
+                            <p className="text-base font-bold text-[#222222] leading-tight">
+                              {tier.price}
+                            </p>
+                            {tier.subtext && (
+                              <p className="text-xs text-gray-500 mt-0.5">
+                                {tier.subtext}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {card.footnotes && (
+                      <div className="w-full border-t border-gray-100 pt-5 mt-auto min-h-[66px] flex flex-col justify-center space-y-1.5 text-sm text-gray-600">
+                        {card.footnotes.map((note) => (
+                          <p key={note}>{note}</p>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="w-full flex-1 flex flex-col justify-center py-4">
+                    <p className="text-xl sm:text-2xl font-bold text-[#222222] mb-4">
+                      {card.inquiryHeading}
+                    </p>
+                    <div className="space-y-1.5 text-sm sm:text-[15px] text-gray-500 leading-relaxed">
+                      {card.descriptions?.map((desc) => (
+                        <p key={desc}>{desc}</p>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
-
-              {/* Duration Footer */}
-              {card.duration && (
-                <div className="pt-4 border-t border-gray-100 w-full text-xs sm:text-sm text-gray-500 font-medium">
-                  <u>{card.duration}</u>
-                </div>
-              )}
             </div>
           ))}
         </div>
