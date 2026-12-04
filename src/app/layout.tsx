@@ -117,10 +117,12 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-HB14LCK34M');
+if (location.hostname === "mindgrove.kr" || location.hostname === "www.mindgrove.kr") {
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HB14LCK34M');
+}
             `,
           }}
         />

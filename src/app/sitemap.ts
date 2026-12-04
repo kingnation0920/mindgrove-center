@@ -61,12 +61,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const blogPages: MetadataRoute.Sitemap = postsData.map((post) => ({
-    url: `${baseUrl}/blog/${post.id}`,
-    lastModified: new Date(post.date || new Date()),
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  }));
+  const blogPages: MetadataRoute.Sitemap = postsData
+    .filter((post) => String(post.id) !== '15')
+    .map((post) => ({
+      url: `${baseUrl}/blog/${post.id}`,
+      lastModified: new Date(post.date || new Date()),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    }));
 
   return [...staticPages, ...blogPages];
 }
