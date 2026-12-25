@@ -2,10 +2,12 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, Calendar } from 'lucide-react';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const navItems = [
     { name: '센터소개', href: '/about' },
@@ -43,15 +45,21 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-7">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-[15px] font-medium text-gray-700 hover:text-brand-orange transition-colors"
-              >
-                {item.name}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  data-active={isActive ? 'true' : undefined}
+                  className={`mg-nav-link text-[15px] font-medium transition-colors ${
+                    isActive ? 'text-brand-orange' : 'text-gray-700 hover:text-brand-orange'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Action CTA */}
@@ -67,7 +75,7 @@ export default function Header() {
               href="https://naver.me/GSQTsIoF"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-brand-orange hover:bg-[#e04f1c] text-white px-4 py-2 rounded-full text-sm font-medium transition-colors shadow-sm flex items-center gap-1.5"
+              className="mg-btn bg-brand-orange hover:bg-[#e04f1c] text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm flex items-center gap-1.5"
             >
               <Calendar className="w-3.5 h-3.5" />
               상담예약

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { Reveal, ScrollDivider } from '@/components/Reveal';
 
 export const metadata = {
   title: '심리상담 | 사람과성장 코칭심리상담센터',
@@ -68,106 +69,108 @@ export default function CounselingPage() {
     <div className="bg-white text-[#222222]">
       {/* 1. Header Section */}
       <section className="pt-20 pb-10 max-w-4xl mx-auto px-4 text-center">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#222222]">
+        <h1 className="mg-hero-1 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#222222]">
           심리상담
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-[#222222] font-normal">
+        <p className="mg-hero-2 mt-4 text-base sm:text-lg text-[#222222] font-normal">
           Healing: 내면의 상처를 보듬고 뿌리를 단단하게
         </p>
       </section>
 
       {/* 2. Main Circular Image */}
       <section className="py-6 flex justify-center">
-        <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden shadow-sm border border-gray-150">
+        <div className="mg-hero-3 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden shadow-sm border border-gray-150 group">
           <img
             src="/images/file_243872132.png"
             alt="심리상담 대표 이미지"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
         </div>
       </section>
 
       {/* 3. Core Text */}
       <section className="py-8 max-w-3xl mx-auto px-4 text-center space-y-2 text-base sm:text-lg text-[#222222] font-normal leading-relaxed">
-        <p>잠시 흔들려도 괜찮습니다.</p>
-        <p>사람과성장은 당신의 뿌리에 물을주며 함께 가꾸어 나갑니다.</p>
-        <p>아픔을 덜어내는 단계를 넘어, 다시 단단하게 뿌리 내리고 푸른 잎을 틔우는 힘을 기릅니다.</p>
+        <Reveal>
+          <p>잠시 흔들려도 괜찮습니다.</p>
+          <p>사람과성장은 당신의 뿌리에 물을주며 함께 가꾸어 나갑니다.</p>
+          <p>아픔을 덜어내는 단계를 넘어, 다시 단단하게 뿌리 내리고 푸른 잎을 틔우는 힘을 기릅니다.</p>
+        </Reveal>
       </section>
 
       {/* Divider */}
-      <div className="flex justify-center py-6">
-        <div className="w-[1px] h-14 bg-[#bbbbbb]"></div>
-      </div>
+      <ScrollDivider />
 
       {/* 4. Signals: 마음이 당신에게 보내는 신호 */}
       <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl sm:text-3xl font-medium text-center mb-14 text-[#222222]">
-          마음이 당신에게 보내는 신호
-        </h2>
+        <Reveal>
+          <h2 className="text-2xl sm:text-3xl font-medium text-center mb-14 text-[#222222]">
+            마음이 당신에게 보내는 신호
+          </h2>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {signals.map((sig, idx) => (
-            <div
-              key={idx}
-              className="bg-[#faf9f8] p-8 rounded-2xl border border-gray-150 flex flex-col justify-start hover:shadow-md transition-shadow"
-            >
-              <h3 className="text-xl font-bold text-[#2b2b2b] mb-4 pb-2 border-b border-gray-200">
-                {sig.title}
-              </h3>
-              <p className="text-sm sm:text-[15px] text-[#333333] leading-relaxed">
-                {sig.desc}
-              </p>
-            </div>
+            <Reveal key={idx} delay={(idx % 3) * 90} className="h-full">
+              <div
+                className="mg-card bg-[#faf9f8] p-8 rounded-2xl border border-gray-150 flex flex-col justify-start hover:shadow-md h-full"
+              >
+                <h3 className="text-xl font-bold text-[#2b2b2b] mb-4 pb-2 border-b border-gray-200">
+                  {sig.title}
+                </h3>
+                <p className="text-sm sm:text-[15px] text-[#333333] leading-relaxed">
+                  {sig.desc}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Divider */}
-      <div className="flex justify-center py-6">
-        <div className="w-[1px] h-14 bg-[#bbbbbb]"></div>
-      </div>
+      <ScrollDivider />
 
       {/* 5. Process Section */}
       <section className="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl sm:text-3xl font-medium text-center mb-16 text-[#222222]">
-          심리상담 프로세스: 치유와 회복의 여정
-        </h2>
+        <Reveal>
+          <h2 className="text-2xl sm:text-3xl font-medium text-center mb-16 text-[#222222]">
+            심리상담 프로세스: 치유와 회복의 여정
+          </h2>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {processes.map((proc, idx) => (
-            <div
-              key={idx}
-              className="flex items-start gap-6 p-6 rounded-2xl bg-white border border-gray-150 shadow-sm"
-            >
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden shrink-0 border border-gray-200 shadow-sm">
-                <img
-                  src={proc.image}
-                  alt={proc.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-baseline gap-2 mb-2">
-                  <span className="text-xl font-bold text-brand-orange">{proc.step}</span>
-                  <h3 className="text-xl font-bold text-[#222222]">{proc.title}</h3>
+            <Reveal key={idx} delay={(idx % 2) * 100} className="h-full">
+              <div
+                className="mg-card flex items-start gap-6 p-6 rounded-2xl bg-white border border-gray-150 shadow-sm hover:shadow-md h-full group"
+              >
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden shrink-0 border border-gray-200 shadow-sm">
+                  <img
+                    src={proc.image}
+                    alt={proc.title}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
                 </div>
-                <p className="text-sm sm:text-[15px] text-[#333333] leading-relaxed">
-                  {proc.desc}
-                </p>
+                <div className="flex-1">
+                  <div className="flex items-baseline gap-2 mb-2">
+                    <span className="text-xl font-bold text-brand-orange">{proc.step}</span>
+                    <h3 className="text-xl font-bold text-[#222222]">{proc.title}</h3>
+                  </div>
+                  <p className="text-sm sm:text-[15px] text-[#333333] leading-relaxed">
+                    {proc.desc}
+                  </p>
+                </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Divider */}
-      <div className="flex justify-center py-6">
-        <div className="w-[1px] h-14 bg-[#bbbbbb]"></div>
-      </div>
+      <ScrollDivider />
 
       {/* Bottom CTA */}
       <section className="py-16 bg-[#fcfbfa] border-t border-gray-200 text-center">
-        <div className="max-w-4xl mx-auto px-4">
+        <Reveal className="max-w-4xl mx-auto px-4">
           <h3 className="text-2xl font-bold text-gray-900 mb-3">
             따뜻한 심리적 안전감 속에서 시작하세요
           </h3>
@@ -177,7 +180,7 @@ export default function CounselingPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="tel:02-566-8291"
-              className="px-6 py-3 bg-white border border-gray-300 rounded-full font-semibold text-gray-800 hover:border-brand-orange hover:text-brand-orange transition-colors"
+              className="mg-btn px-6 py-3 bg-white border border-gray-300 rounded-full font-semibold text-gray-800 hover:border-brand-orange hover:text-brand-orange"
             >
               상담 문의: 02-566-8291
             </a>
@@ -185,12 +188,12 @@ export default function CounselingPage() {
               href="https://naver.me/GSQTsIoF"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 bg-brand-orange text-white rounded-full font-semibold hover:bg-[#e04f1c] transition-colors shadow-sm"
+              className="mg-btn px-6 py-3 bg-brand-orange text-white rounded-full font-semibold hover:bg-[#e04f1c] shadow-sm"
             >
               네이버 예약 바로가기
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
