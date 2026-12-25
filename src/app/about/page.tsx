@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 
 export default function AboutPage() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -400,7 +399,18 @@ export default function AboutPage() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
-                <span><strong className="font-semibold text-gray-900">그랑알파컨설팅 대표</strong> (기업 AI 리터러시 교육·디지털 전환(DT) 자문 및 전략 컨설팅)</span>
+                <span>
+                  <a
+                    href="https://grandalphakhk.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 font-semibold text-gray-900 underline decoration-gray-300 underline-offset-4 hover:text-brand-orange hover:decoration-brand-orange transition-colors"
+                  >
+                    그랑알파컨설팅 대표
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>{' '}
+                  (기업 AI 리터러시 교육·디지털 전환(DT) 자문 및 전략 컨설팅)
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
@@ -423,6 +433,17 @@ export default function AboutPage() {
                 <span>한남대학교 창업지원단 멘토 · 서울테크노파크 송파ICT 전문위원</span>
               </li>
             </ul>
+            <div className="mt-5 pt-4 border-t border-gray-100 w-full text-center">
+              <a
+                href="https://grandalphakhk.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-brand-orange transition-colors"
+              >
+                그랑알파컨설팅 공식 사이트 · 레퍼런스 보기
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

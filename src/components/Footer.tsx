@@ -100,9 +100,17 @@ export default function Footer() {
           </div>
           <div className="flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-gray-850 gap-4">
             <p>© {new Date().getFullYear()} 사람과성장 코칭심리상담센터. All rights reserved.</p>
-            <div className="flex items-center space-x-4">
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1">
               <Link href="/pricing" className="hover:underline">이용안내</Link>
               <Link href="/blog" className="hover:underline">상담칼럼</Link>
+              <a
+                href="https://grandalphakhk.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-gray-300 hover:underline transition-colors"
+              >
+                비즈니스 파트너 · 그랑알파컨설팅 ↗
+              </a>
             </div>
           </div>
         </div>

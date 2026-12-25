@@ -1,6 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
-import { Phone, Mail } from 'lucide-react';
+import { Phone, Mail, ArrowUpRight } from 'lucide-react';
 
 export const metadata = {
   title: '기업심리(EAP) | 사람과성장 코칭심리상담센터',
@@ -143,6 +142,18 @@ export default function EAPPage() {
               기업 EAP 제휴 상담
             </a>
           </div>
+          <p className="mt-6 text-xs sm:text-sm text-gray-500">
+            기업 AI 전환(AX) 교육·업무 재설계가 함께 필요하신가요?{' '}
+            <a
+              href="https://grandalphakhk.com/ai-consulting"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-medium text-gray-700 underline decoration-gray-300 underline-offset-4 hover:text-brand-orange hover:decoration-brand-orange transition-colors"
+            >
+              파트너사 그랑알파컨설팅 AI 컨설팅 보기
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </p>
         </div>
       </section>
     </div>

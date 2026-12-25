@@ -1,6 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
-import { Phone, Mail } from 'lucide-react';
+import { Phone, Mail, ArrowUpRight } from 'lucide-react';
 
 export const metadata = {
   title: '비즈니스 컨설팅 | 사람과성장 코칭심리상담센터',
@@ -101,6 +100,47 @@ export default function ConsultingPage() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Partner Reference Strip (Subtle B2B Proof Point) */}
+        <div className="mt-10 bg-[#faf9f8] border border-gray-200/80 rounded-2xl px-6 py-6 sm:px-8 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="space-y-1.5 text-center md:text-left">
+            <p className="text-xs font-semibold tracking-wider text-brand-orange">
+              비즈니스 · AI 실행 파트너 — 그랑알파컨설팅
+            </p>
+            <p className="text-sm sm:text-[15px] text-gray-700 leading-relaxed">
+              대기업·공공기관 AI 교육 레퍼런스와 Work-Redesign·창업/M&amp;A 상세 사례는 파트너사 그랑알파컨설팅에서 확인하실 수 있습니다.
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center md:justify-end gap-2.5 shrink-0">
+            <a
+              href="https://grandalphakhk.com/ai-consulting"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 hover:border-brand-orange hover:text-brand-orange transition-colors"
+            >
+              AI 컨설팅
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://grandalphakhk.com/references"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 hover:border-brand-orange hover:text-brand-orange transition-colors"
+            >
+              교육·레퍼런스
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://grandalphakhk.com/23"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-white border border-gray-200 text-xs sm:text-sm font-medium text-gray-800 hover:border-brand-orange hover:text-brand-orange transition-colors"
+            >
+              창업·M&amp;A 자문
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </section>
 
