@@ -229,7 +229,7 @@ export default function AboutPage() {
       </div>
 
       {/* 4. MEMBERS Section */}
-      <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-center mb-8 text-[#222222] tracking-wider">
           MEMBERS
         </h2>
@@ -246,76 +246,28 @@ export default function AboutPage() {
           </p>
         </div>
 
-        {/* Directors Profiles */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
-          {/* 김기현 센터장 */}
-          <div className="bg-white border border-gray-150 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col items-center text-center">
-            <div className="w-56 h-72 rounded-xl overflow-hidden shadow-sm mb-6 border border-gray-100 flex-shrink-0">
-              <img
-                src="/images/file_641093135.png"
-                alt="김기현 센터장"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-[#333333] mb-4">김기현 센터장</h3>
-            <ul className="text-[14px] text-[#222222] space-y-2 text-left leading-relaxed w-full">
-              <li className="flex items-start gap-2">
-                <span className="text-brand-orange shrink-0">•</span>
-                <span>한양대학교 경영대학 비즈니스인포메틱스(빅데이터) 박사 수료</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-brand-orange shrink-0">•</span>
-                <span>서울대학교 생활과학대학 시니어산업 최고위 과정 이수</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-brand-orange shrink-0">•</span>
-                <span>그랑알파컨설팅 대표</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-brand-orange shrink-0">•</span>
-                <span>IRIS, KEPCO, IITP 등 평가위원</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-brand-orange shrink-0">•</span>
-                <span>라이프앤바이오 공동창업자 (글로벌 사모펀드 800억 매각 성과)</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-brand-orange shrink-0">•</span>
-                <span>농림수산식품교육문화정보원 AI 푸드테크 전문인력양성교육 및 심사</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-brand-orange shrink-0">•</span>
-                <span>한양대학교 고령산업융합학과 IAB 자문교수</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-brand-orange shrink-0">•</span>
-                <span>스마트인재개발원 인공지능 융합서비스, 빅데이터 분석서비스 개발자 멘토</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-brand-orange shrink-0">•</span>
-                <span>AI 비즈니스 모델 기획 및 디지털 전환 전략 컨설턴트</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* 김민경 센터장 */}
-          <div className="bg-white border border-gray-150 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col items-center text-center">
-            <div className="w-56 h-72 rounded-xl overflow-hidden shadow-sm mb-6 border border-gray-100 flex-shrink-0">
+        {/* Members Profiles */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* 1. 김민경 센터장 */}
+          <div className="bg-white border border-gray-150 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col items-center text-center">
+            <div className="w-52 h-64 sm:w-56 sm:h-72 rounded-xl overflow-hidden shadow-sm mb-6 border border-gray-100 flex-shrink-0">
               <img
                 src="/images/file_116062032.png"
                 alt="김민경 센터장"
                 className="w-full h-full object-cover object-top"
               />
             </div>
-            <h3 className="text-2xl font-bold text-[#333333] mb-4">김민경 센터장</h3>
-            <ul className="text-[14px] text-[#222222] space-y-2 text-left leading-relaxed w-full">
+            <div className="min-h-[60px] flex flex-col items-center justify-center mb-4">
+              <h3 className="text-2xl font-bold text-[#333333]">김민경 센터장</h3>
+            </div>
+            <ul className="text-[13.5px] text-[#222222] space-y-2 text-left leading-relaxed w-full">
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
-                <span>명지대학교 대학원 코칭심리학 박사 과정</span>
+                <span>명지대학교 일반대학원 코칭심리학과(코칭상담심리전공) 박사과정</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
-                <span>명지대학교 대학원 상담심리 석사 졸업</span>
+                <span>명지대학교 통합치료대학원 상담심리학 석사 졸업</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
@@ -335,23 +287,140 @@ export default function AboutPage() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
-                <span>강동교육복지센터 부모전문위촉상담</span>
+                <span>강동교육복지센터 객원상담사 (아동·청소년·부모 심리상담 및 학교 파견 &apos;마인드업&apos; 위촉상담)</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
-                <span>고양시청소년재단 학업중단숙려 전문상담</span>
+                <span>그랑알파컨설팅 위촉강사 (직무·경영 실무교육 및 심리검사 연계 프로그램)</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
-                <span>명지대학교 통합치료센터 부모 전문상담</span>
+                <span>기업 EAP 및 각종 법인 종합심리검사·심리상담</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
-                <span>마케팅 법인 기획 및 실무 총괄</span>
+                <span>서울천동초등학교 위클래스 연계 아동 심리상담</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-brand-orange shrink-0">•</span>
-                <span>각종 법인 심리검사 및 심리상담</span>
+                <span>서초1인가구지원센터 전문멘토·상담사 (심리검사 해석 및 정서코칭)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>고양시학교밖청소년지원센터(고양시청소년재단) 학업중단숙려제 전문상담 강사</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>명지대학교 통합치료연구센터 인턴치료사 (심리검사·개인 및 부모상담)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>라이프앤바이오(주) 전략기획부 부장 (인사·채용·마케팅 및 조직관리 총괄)</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* 2. 이은주 상담사 */}
+          <div className="bg-white border border-gray-150 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col items-center text-center">
+            <div className="w-52 h-64 sm:w-56 sm:h-72 rounded-xl overflow-hidden shadow-sm mb-6 border border-gray-100 flex-shrink-0">
+              <img
+                src="/images/member-lee-eunju.jpg"
+                alt="이은주 상담사"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div className="min-h-[60px] flex flex-col items-center justify-center mb-4">
+              <h3 className="text-2xl font-bold text-[#333333]">이은주 상담사</h3>
+              <p className="text-sm font-medium text-brand-orange mt-1">시니어·애도 전문상담사</p>
+            </div>
+            <ul className="text-[13.5px] text-[#222222] space-y-2 text-left leading-relaxed w-full">
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>한림대학교 일반대학원 생명교육융합학과 생사학 전공 박사 수료</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>명지대학교 통합치료대학원 상담심리학과 석사 졸업</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>한성대학교 국어국문학과 졸업</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span className="font-semibold text-gray-900">보건복지부 임상심리사 1급</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span className="font-semibold text-gray-900">성평등가족부 청소년상담사 2급 (자격연수 예정)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>열린학교상담아카데미 상담원 (성인·청소년 개인상담 및 심리검사)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>생사학 실천마을 「삶과 죽음의 인문학」 과정 수료</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>비상교육 유아·아동 정서 기반 교육 및 상호작용 지도</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>노인상담 전문(상실·애도, 황혼기 부부상담, 노노(老老)돌봄 심리지원)</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* 3. 김기현 센터장 */}
+          <div className="bg-white border border-gray-150 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col items-center text-center">
+            <div className="w-52 h-64 sm:w-56 sm:h-72 rounded-xl overflow-hidden shadow-sm mb-6 border border-gray-100 flex-shrink-0">
+              <img
+                src="/images/file_641093135.png"
+                alt="김기현 센터장"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div className="min-h-[60px] flex flex-col items-center justify-center mb-4">
+              <h3 className="text-2xl font-bold text-[#333333]">김기현 센터장</h3>
+            </div>
+            <ul className="text-[13.5px] text-[#222222] space-y-2 text-left leading-relaxed w-full">
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>한양대학교 경영대학 비즈니스인포메틱스학과(빅데이터) 박사 수료</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>한양대학교 경영전문대학원(MBA) 금융투자 석사 졸업</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>서울대학교 생활과학대학 시니어산업 최고위 과정 이수</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span><strong className="font-semibold text-gray-900">그랑알파컨설팅 대표</strong> (기업 AI 리터러시 교육·디지털 전환(DT) 자문 및 전략 컨설팅)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span className="font-semibold text-gray-900">라이프앤바이오(주) 공동창업자 (모건스탠리PE 800억 매각 성과)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span className="font-semibold text-gray-900">창업진흥원 · 포스트 팁스(Post-TIPS) · 한국핀테크지원센터 · KEPCO · IITP 등 정부·공공 평가위원</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>서울시의회 · 경기콘텐츠진흥원 · 특허청(대한민국 세계여성발명대회) 심사위원</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>전) 한양대학교 일반대학원 고령산업융합학과 IAB 자문교수 · 창업지원단 멘토</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-brand-orange shrink-0">•</span>
+                <span>한남대학교 창업지원단 멘토 · 서울테크노파크 송파ICT 전문위원</span>
               </li>
             </ul>
           </div>
