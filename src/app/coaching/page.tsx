@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { Sparkles, Compass, MessageCircleHeart, Target } from 'lucide-react';
 import { Reveal, ScrollDivider } from '@/components/Reveal';
 
 export const metadata = {
@@ -13,19 +14,19 @@ export const metadata = {
 export default function CoachingPage() {
   const targets = [
     {
-      image: '/images/364243475.png',
+      Icon: Sparkles,
       text: '치유되어 이제는 실질적인 삶의 변화와 성취를 만들고 싶은 분',
     },
     {
-      image: '/images/451437600.png',
+      Icon: Compass,
       text: '자신의 잠재력을 발견하고 주도적인 삶의 지도를 그리고 싶은 분',
     },
     {
-      image: '/images/589102637.png',
+      Icon: MessageCircleHeart,
       text: '전문적인 피드백을 통해 멈추지 않는 성장을 지속하고 싶은 분',
     },
     {
-      image: '/images/676808762.png',
+      Icon: Target,
       text: '내면의 확신을 현실의 구체적인 성과로 연결하고자 하는 분',
     },
   ];
@@ -101,24 +102,23 @@ export default function CoachingPage() {
       {/* 4. Target Audience Cards */}
       <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {targets.map((tgt, idx) => (
-            <Reveal key={idx} delay={idx * 80} className="h-full">
-              <div
-                className="mg-card bg-[#faf9f8] p-8 rounded-2xl border border-gray-150 flex flex-col items-center text-center hover:shadow-md h-full group"
-              >
-                <div className="w-24 h-24 mb-6 flex items-center justify-center">
-                  <img
-                    src={tgt.image}
-                    alt={`대상 ${idx + 1}`}
-                    className="w-20 h-20 object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
+          {targets.map((tgt, idx) => {
+            const Icon = tgt.Icon;
+            return (
+              <Reveal key={idx} delay={idx * 80} className="h-full">
+                <div
+                  className="mg-card bg-[#faf9f8] p-8 rounded-2xl border border-gray-150 flex flex-col items-center text-center hover:shadow-md h-full group"
+                >
+                  <div className="w-16 h-16 mb-6 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
+                  </div>
+                  <p className="text-[15px] font-medium text-[#222222] leading-relaxed text-left sm:text-center">
+                    {tgt.text}
+                  </p>
                 </div>
-                <p className="text-[15px] font-medium text-[#222222] leading-relaxed text-left sm:text-center">
-                  {tgt.text}
-                </p>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 

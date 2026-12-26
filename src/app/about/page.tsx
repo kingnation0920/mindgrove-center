@@ -1,7 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpRight,
+  ClipboardCheck,
+  HeartHandshake,
+  Sprout,
+  Building2,
+  TrendingUp,
+} from 'lucide-react';
 import { Reveal, ScrollDivider } from '@/components/Reveal';
 
 export default function AboutPage() {
@@ -145,8 +154,8 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 items-start">
           {/* 1. 심리검사 */}
           <Reveal delay={0} className="flex flex-col items-center text-center group">
-            <div className="w-20 h-20 mb-4 flex items-center justify-center">
-              <img src="/images/2003251807.png" alt="심리검사 아이콘" className="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105" />
+            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <ClipboardCheck className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">심리검사</h3>
             <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
@@ -160,8 +169,8 @@ export default function AboutPage() {
 
           {/* 2. 심리상담 */}
           <Reveal delay={70} className="flex flex-col items-center text-center group">
-            <div className="w-20 h-20 mb-4 flex items-center justify-center">
-              <img src="/images/2140900460.png" alt="심리상담 아이콘" className="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105" />
+            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <HeartHandshake className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">심리상담</h3>
             <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
@@ -176,8 +185,8 @@ export default function AboutPage() {
 
           {/* 3. 성장코칭 */}
           <Reveal delay={140} className="flex flex-col items-center text-center group">
-            <div className="w-20 h-20 mb-4 flex items-center justify-center">
-              <img src="/images/80610937.png" alt="성장코칭 아이콘" className="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105" />
+            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <Sprout className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">성장코칭</h3>
             <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
@@ -193,8 +202,8 @@ export default function AboutPage() {
 
           {/* 4. 기업심리(EAP) */}
           <Reveal delay={210} className="flex flex-col items-center text-center group">
-            <div className="w-20 h-20 mb-4 flex items-center justify-center">
-              <img src="/images/218271750.png" alt="기업심리(EAP) 아이콘" className="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105" />
+            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <Building2 className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">기업심리(EAP)</h3>
             <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
@@ -208,8 +217,8 @@ export default function AboutPage() {
 
           {/* 5. 비즈니스 컨설팅 */}
           <Reveal delay={280} className="flex flex-col items-center text-center group">
-            <div className="w-20 h-20 mb-4 flex items-center justify-center">
-              <img src="/images/2003251807.png" alt="비즈니스 컨설팅 아이콘" className="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105" />
+            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <TrendingUp className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">비즈니스 컨설팅</h3>
             <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
