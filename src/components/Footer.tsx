@@ -4,7 +4,7 @@ import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1f2329] text-gray-300 pt-16 pb-12 border-t border-gray-800">
+    <footer className="bg-[#1f2329] text-gray-300 pt-16 pb-28 lg:pb-12 border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Col 1: Brand Info */}
@@ -18,7 +18,7 @@ export default function Footer() {
             </p>
             <div className="pt-2">
               <span className="inline-block bg-[#2b3038] text-xs px-3 py-1.5 rounded-full text-brand-orange font-medium">
-                보건복지부 임상심리사 1급 · 보건복지부 사회복지사 1급 · 여성가족부 청소년상담사 2급
+                보건복지부 임상심리사 1급 · 보건복지부 사회복지사 1급 · 성평등가족부 청소년상담사 2급
               </span>
             </div>
           </div>

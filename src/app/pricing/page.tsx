@@ -111,10 +111,10 @@ export default function PricingPage() {
 
           <div className="pt-4 text-base sm:text-lg text-[#222222] leading-relaxed space-y-2">
             <p className="font-semibold text-xl text-brand-orange">
-              매일 오전 9시 ~ 오후 22시
+              월요일 - 토요일 : 오전 9시 ~ 오후 22시
             </p>
             <p className="text-gray-600 font-medium">
-              공휴일 휴무
+              일요일 및 공휴일 휴무
             </p>
             <p className="text-sm sm:text-base text-gray-500">
               (종합검사 및 각종 심리검사 예약제 운영)

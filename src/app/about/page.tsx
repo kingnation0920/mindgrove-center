@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   ChevronLeft,
   ChevronRight,
   ArrowUpRight,
+  ArrowRight,
   ClipboardCheck,
   HeartHandshake,
   Sprout,
@@ -19,53 +21,53 @@ export default function AboutPage() {
   const spaces = [
     {
       title: '카운터',
-      desc: '예약 및 수납(제로페이, 애플페이, 카카오페이, 네이버페이)을 할 수 있습니다.',
-      image: '/images/file_1721728181.png',
+      desc: '예약 및 수납(제로페이, 애플페이, 카카오페이, 네이버페이)을 안내받는 프라이빗 안내 카운터입니다.',
+      image: '/images/space-01-counter.jpg',
     },
     {
       title: '대기실',
-      desc: '고전음악을 들으며 여유롭게 대기할 수 있습니다.',
-      image: '/images/file_1196679702.png',
+      desc: '잔잔한 고전음악과 따뜻한 채광 속에서 상담 전 마음을 가다듬는 아늑한 대기실입니다.',
+      image: '/images/space-02-lounge.jpg',
     },
     {
-      title: '가족상담실',
-      desc: '마주 앉아, 서로를 깊이 이해하며 행복한 변화를 시작하는 곳입니다.',
-      image: '/images/file_654338939.png',
+      title: '개인·부부 상담실',
+      desc: '편안한 소파에 마주 앉아 서로의 마음을 깊이 이해하며 회복을 시작하는 상담실입니다.',
+      image: '/images/space-03-counseling-sofa.jpg',
     },
     {
-      title: '단체 및 프로그램실',
-      desc: '마주 앉아, 서로를 깊이 이해하며 행복한 변화를 시작하는 곳입니다.',
-      image: '/images/file_129274076.png',
+      title: '가족·단체 상담실',
+      desc: '가족 상담과 소그룹 코칭·프로그램을 프라이빗하게 진행할 수 있는 확장형 공간입니다.',
+      image: '/images/space-04-family-room.jpg',
     },
     {
-      title: '놀이실',
-      desc: '마음껏 표현하고 신나게 움직이며, 마음 근육이 튼튼해지는 즐거운 놀이실입니다.',
-      image: '/images/file_1617499681.png',
+      title: '놀이치료실',
+      desc: '아이들이 마음껏 표현하고 움직이며 건강한 정서와 마음 근육을 키우는 전용 놀이치료실입니다.',
+      image: '/images/space-05-playroom.jpg',
     },
     {
-      title: '놀이실 (상세)',
-      desc: '마음껏 표현하고 신나게 움직이며, 마음 근육이 튼튼해지는 즐거운 놀이실입니다.',
-      image: '/images/file_1075683202.png',
+      title: '모래놀이 치료 공간',
+      desc: '언어로 다 표현하기 어려운 내면의 이야기를 안전하게 풀어내는 모래놀이 치료 공간입니다.',
+      image: '/images/space-06-sandplay.jpg',
     },
     {
-      title: '놀이실 (교구)',
-      desc: '마음껏 표현하고 신나게 움직이며, 마음 근육이 튼튼해지는 즐거운 놀이실입니다.',
-      image: '/images/file_550634727.png',
+      title: '놀이치료 교구·피규어',
+      desc: '아동·청소년의 정서 탐색과 상징 표현을 돕는 다양한 전문 놀이·모래놀이 교구를 갖추고 있습니다.',
+      image: '/images/space-07-play-figures.jpg',
     },
     {
-      title: '대기실에서 본 풍경',
-      desc: '도심이 한눈에 들어오는 특별한 시야와 함께, 세상을 향해 자신 있게 나아갈 힘을 얻는 곳입니다.',
-      image: '/images/file_8817224.png',
+      title: '대기실에서 본 도심 전경',
+      desc: '10층 창밖으로 탁 트인 강남 도심 전경이 펼쳐져 잠시 숨을 고르기 좋은 시야를 선사합니다.',
+      image: '/images/space-08-city-view.jpg',
     },
     {
-      title: '대기실에서 본 풍경 (창가)',
-      desc: '도심이 한눈에 들어오는 특별한 시야와 함께, 세상을 향해 자신 있게 나아갈 힘을 얻는 곳입니다.',
-      image: '/images/file_1631269805.png',
+      title: '창가 힐링 코너',
+      desc: '따뜻한 햇살과 작은 소품들이 어우러진 창가에서 잠시 마음을 쉬어갈 수 있습니다.',
+      image: '/images/space-09-window-corner.jpg',
     },
     {
-      title: '상담실',
-      desc: '한 사람을 일으켜 함께 성장해가는 아늑한 상담실입니다.',
-      image: '/images/file_1106229518.png',
+      title: '심리검사·코칭실',
+      desc: '집중도 높은 환경에서 정밀 심리검사와 1:1 성장코칭·컨설팅을 진행하는 독립 공간입니다.',
+      image: '/images/space-10-assessment-room.jpg',
     },
   ];
 
@@ -151,83 +153,108 @@ export default function AboutPage() {
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 items-stretch">
           {/* 1. 심리검사 */}
-          <Reveal delay={0} className="flex flex-col items-center text-center group">
-            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <ClipboardCheck className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
-            </div>
-            <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">심리검사</h3>
-            <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
-              <p className="font-semibold text-brand-orange">100% 예약제 실시</p>
-              <p>국내 종합병원과 동일한 검사 구성</p>
-              <p>전문 임상심리사의 정밀한 검사</p>
-              <p>임상적 통찰과 신속한 결과분석</p>
-              <p>상담, 코칭, 컨설팅 맞춤형 연계 심층 해석상담 제공</p>
-            </div>
+          <Reveal delay={0} className="h-full">
+            <Link href="/assessment" className="flex flex-col items-center text-center group h-full">
+              <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <ClipboardCheck className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1d1d1d] mb-4 group-hover:text-brand-orange transition-colors">심리검사</h3>
+              <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 group-hover:border-brand-orange/40 group-hover:shadow-md min-h-[240px] flex-1 flex flex-col">
+                <p className="font-semibold text-brand-orange">100% 예약제 실시</p>
+                <p>국내 종합병원과 동일한 검사 구성</p>
+                <p>전문 임상심리사의 정밀한 검사</p>
+                <p>임상적 통찰과 신속한 결과분석</p>
+                <p>상담, 코칭, 컨설팅 맞춤형 연계 심층 해석상담 제공</p>
+                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange group-hover:translate-x-0.5 transition-transform">
+                  자세히 보기 <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </Link>
           </Reveal>
 
           {/* 2. 심리상담 */}
-          <Reveal delay={70} className="flex flex-col items-center text-center group">
-            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <HeartHandshake className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
-            </div>
-            <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">심리상담</h3>
-            <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
-              <p className="font-semibold text-brand-orange">[1:1 맞춤 진행]</p>
-              <p>사전검사를 통한 최적의 상담계획 수립</p>
-              <p>진실된 상담관계 기반한 이해와 공감</p>
-              <p>숙련된 전문 임상심리사 배치</p>
-              <p>주기적인 상태 체크 지속적인 변화 피드백</p>
-              <p>심층적 분석을 통한 온전한 회복 지원</p>
-            </div>
+          <Reveal delay={70} className="h-full">
+            <Link href="/counseling" className="flex flex-col items-center text-center group h-full">
+              <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <HeartHandshake className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1d1d1d] mb-4 group-hover:text-brand-orange transition-colors">심리상담</h3>
+              <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 group-hover:border-brand-orange/40 group-hover:shadow-md min-h-[240px] flex-1 flex flex-col">
+                <p className="font-semibold text-brand-orange">[1:1 맞춤 진행]</p>
+                <p>사전검사를 통한 최적의 상담계획 수립</p>
+                <p>진실된 상담관계 기반한 이해와 공감</p>
+                <p>숙련된 전문 임상심리사 배치</p>
+                <p>주기적인 상태 체크 지속적인 변화 피드백</p>
+                <p>심층적 분석을 통한 온전한 회복 지원</p>
+                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange group-hover:translate-x-0.5 transition-transform">
+                  자세히 보기 <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </Link>
           </Reveal>
 
           {/* 3. 성장코칭 */}
-          <Reveal delay={140} className="flex flex-col items-center text-center group">
-            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <Sprout className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
-            </div>
-            <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">성장코칭</h3>
-            <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
-              <p className="font-semibold text-brand-orange">[1:1 맞춤 진행]</p>
-              <p>사전 진단을 통한 개별화된 성장 로드맵</p>
-              <p>잠재력을 깨우고 성취를 돕는 맞춤 코칭</p>
-              <p>내면의 확신을 실질적인 삶의 성과로 연결</p>
-              <p>주기적인 목표 달성 체크 및 전문적 피드백</p>
-              <p>필요시 심리상담 및 기업솔루션 즉각 연계</p>
-              <p>지속적 변화 관리 지원</p>
-            </div>
+          <Reveal delay={140} className="h-full">
+            <Link href="/coaching" className="flex flex-col items-center text-center group h-full">
+              <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <Sprout className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1d1d1d] mb-4 group-hover:text-brand-orange transition-colors">성장코칭</h3>
+              <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 group-hover:border-brand-orange/40 group-hover:shadow-md min-h-[240px] flex-1 flex flex-col">
+                <p className="font-semibold text-brand-orange">[1:1 맞춤 진행]</p>
+                <p>사전 진단을 통한 개별화된 성장 로드맵</p>
+                <p>잠재력을 깨우고 성취를 돕는 맞춤 코칭</p>
+                <p>내면의 확신을 실질적인 삶의 성과로 연결</p>
+                <p>주기적인 목표 달성 체크 및 전문적 피드백</p>
+                <p>필요시 심리상담 및 기업솔루션 즉각 연계</p>
+                <p>지속적 변화 관리 지원</p>
+                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange group-hover:translate-x-0.5 transition-transform">
+                  자세히 보기 <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </Link>
           </Reveal>
 
           {/* 4. 기업심리(EAP) */}
-          <Reveal delay={210} className="flex flex-col items-center text-center group">
-            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <Building2 className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
-            </div>
-            <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">기업심리(EAP)</h3>
-            <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
-              <p className="font-semibold text-brand-orange">[1:1 / 소그룹 진행]</p>
-              <p>직급에 맞는 솔루션 제공 전문 임상심리사를 통한 전문 분석</p>
-              <p>대면/비대면 맞춤 진행</p>
-              <p>예방부터 사후관리 단계별 지원</p>
-              <p>지속적 관리 및 교육</p>
-            </div>
+          <Reveal delay={210} className="h-full">
+            <Link href="/eap" className="flex flex-col items-center text-center group h-full">
+              <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <Building2 className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1d1d1d] mb-4 group-hover:text-brand-orange transition-colors">기업심리(EAP)</h3>
+              <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 group-hover:border-brand-orange/40 group-hover:shadow-md min-h-[240px] flex-1 flex flex-col">
+                <p className="font-semibold text-brand-orange">[1:1 / 소그룹 진행]</p>
+                <p>직급에 맞는 솔루션 제공 전문 임상심리사를 통한 전문 분석</p>
+                <p>대면/비대면 맞춤 진행</p>
+                <p>예방부터 사후관리 단계별 지원</p>
+                <p>지속적 관리 및 교육</p>
+                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange group-hover:translate-x-0.5 transition-transform">
+                  자세히 보기 <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </Link>
           </Reveal>
 
           {/* 5. 비즈니스 컨설팅 */}
-          <Reveal delay={280} className="flex flex-col items-center text-center group">
-            <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <TrendingUp className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
-            </div>
-            <h3 className="text-xl font-bold text-[#1d1d1d] mb-4">비즈니스 컨설팅</h3>
-            <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 hover:shadow-md min-h-[220px]">
-              <p className="font-semibold text-brand-orange">[경영진 맞춤]</p>
-              <p>AI 및 빅데이터 도입 전략</p>
-              <p>창업 및 경영전략</p>
-              <p>마케팅 및 기획력 향상</p>
-              <p>HR 및 면접 교육</p>
-            </div>
+          <Reveal delay={280} className="h-full">
+            <Link href="/consulting" className="flex flex-col items-center text-center group h-full">
+              <div className="w-16 h-16 mb-5 rounded-2xl bg-[#fdf5f0] border border-[#f5dfd2] text-brand-orange flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <TrendingUp className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />
+              </div>
+              <h3 className="text-xl font-bold text-[#1d1d1d] mb-4 group-hover:text-brand-orange transition-colors">비즈니스 컨설팅</h3>
+              <div className="mg-card text-[13px] text-[#222222] leading-relaxed text-left space-y-1.5 w-full bg-gray-50/50 p-4 rounded-xl border border-gray-100 group-hover:border-brand-orange/40 group-hover:shadow-md min-h-[240px] flex-1 flex flex-col">
+                <p className="font-semibold text-brand-orange">[경영진 맞춤]</p>
+                <p>AI 및 빅데이터 도입 전략</p>
+                <p>창업 및 경영전략</p>
+                <p>마케팅 및 기획력 향상</p>
+                <p>HR 및 면접 교육</p>
+                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange group-hover:translate-x-0.5 transition-transform">
+                  자세히 보기 <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </Link>
           </Reveal>
         </div>
       </section>

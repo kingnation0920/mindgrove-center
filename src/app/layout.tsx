@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import MobileBookingBar from '@/components/MobileBookingBar';
 
 export const metadata: Metadata = {
   title: '사람과성장 코칭심리상담센터',
-  description: '서울 강남역 인근 프라이빗 심리상담센터. 심리검사, 개인 심리상담, 부부상담, 커플상담, 여성 창업자 멘탈 코칭, CEO 번아웃 상담, 성장코칭, 기업심리 EAP, 비즈니스 컨설팅 제공.',
+  description: '서울 강남역 인근 프라이빗 심리상담센터. 심리검사, 개인 심리상담, 부부·가족상담, 시니어·애도 전문상담, 여성 창업자 멘탈 코칭, CEO 번아웃 상담, 성장코칭, 기업심리 EAP, 비즈니스 컨설팅 제공.',
   authors: [{ name: '사람과성장 코칭심리상담센터' }],
   metadataBase: new URL('https://mindgrove.kr'),
   alternates: {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: '사람과성장 코칭심리상담센터',
-    description: '서울 강남역 인근 프라이빗 심리상담센터. 심리검사, 개인 심리상담, 부부상담, 커플상담, 여성 창업자 멘탈 코칭, CEO 번아웃 상담, 성장코칭, 기업심리 EAP, 비즈니스 컨설팅 제공.',
+    description: '서울 강남역 인근 프라이빗 심리상담센터. 심리검사, 개인 심리상담, 부부·가족상담, 시니어·애도 전문상담, 여성 창업자 멘탈 코칭, CEO 번아웃 상담, 성장코칭, 기업심리 EAP, 비즈니스 컨설팅 제공.',
     url: 'https://mindgrove.kr',
     siteName: '사람과성장 코칭심리상담센터',
     images: [
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: '사람과성장 코칭심리상담센터',
-    description: '서울 강남역 인근 프라이빗 코칭심리상담센터. 보건복지부 임상심리사 1급 · 보건복지부 사회복지사 1급 · 여성가족부 청소년상담사 2급 센터장의 맞춤 상담 및 코칭 제공.',
+    description: '서울 강남역 인근 프라이빗 코칭심리상담센터. 보건복지부 임상심리사 1급 · 보건복지부 사회복지사 1급 · 성평등가족부 청소년상담사 2급 센터장의 맞춤 상담 및 코칭 제공.',
     images: ['/images/file_809332737.png'],
   },
   verification: {
@@ -57,7 +58,7 @@ const jsonLd = {
   '@id': 'https://mindgrove.kr',
   'url': 'https://mindgrove.kr',
   'image': 'https://mindgrove.kr/images/file_809332737.png',
-  'description': '서울 강남역 인근 프라이빗 심리상담센터. 심리검사, 개인 심리상담, 부부상담, 커플상담, 여성 창업자 멘탈 코칭, CEO 번아웃 상담, 성장코칭, 기업심리 EAP, 비즈니스 컨설팅 제공. 보건복지부 임상심리사 1급 · 보건복지부 사회복지사 1급 · 여성가족부 청소년상담사 2급.',
+  'description': '서울 강남역 인근 프라이빗 심리상담센터. 심리검사, 개인 심리상담, 부부·가족상담, 시니어·애도 전문상담, 여성 창업자 멘탈 코칭, CEO 번아웃 상담, 성장코칭, 기업심리 EAP, 비즈니스 컨설팅 제공. 보건복지부 임상심리사 1급 · 보건복지부 사회복지사 1급 · 성평등가족부 청소년상담사 2급.',
   'address': {
     '@type': 'PostalAddress',
     'streetAddress': '강남대로 320 황화빌딩 10층 1001, 1002호',
@@ -90,11 +91,11 @@ const jsonLd = {
     'hasCredential': [
       { '@type': 'EducationalOccupationalCredential', 'name': '보건복지부 임상심리사 1급' },
       { '@type': 'EducationalOccupationalCredential', 'name': '보건복지부 사회복지사 1급' },
-      { '@type': 'EducationalOccupationalCredential', 'name': '여성가족부 청소년상담사 2급' }
+      { '@type': 'EducationalOccupationalCredential', 'name': '성평등가족부 청소년상담사 2급' }
     ],
     'alumniOf': [
-      { '@type': 'EducationalOrganization', 'name': '명지대학교 대학원 코칭심리학 박사 과정' },
-      { '@type': 'EducationalOrganization', 'name': '명지대학교 대학원 상담심리 석사 졸업' }
+      { '@type': 'EducationalOrganization', 'name': '명지대학교 일반대학원 코칭심리학과(코칭상담심리전공) 박사과정' },
+      { '@type': 'EducationalOrganization', 'name': '명지대학교 통합치료대학원 상담심리학 석사 졸업' }
     ]
   },
   'legalName': '사람과성장 코칭심리상담센터',
@@ -135,6 +136,7 @@ if (location.hostname === "mindgrove.kr" || location.hostname === "www.mindgrove
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />
+        <MobileBookingBar />
         <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js" />
         <script
           type="text/javascript"
