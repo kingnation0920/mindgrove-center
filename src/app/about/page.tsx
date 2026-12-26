@@ -347,10 +347,6 @@ export default function AboutPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-brand-orange shrink-0">•</span>
-                  <span>한성대학교 국어국문학과 졸업</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-brand-orange shrink-0">•</span>
                   <span className="font-semibold text-gray-900">보건복지부 임상심리사 1급</span>
                 </li>
                 <li className="flex items-start gap-2">
